@@ -4,6 +4,7 @@ interface IUser {
   name: string;
   email: string;
   password?: string;
+  image?: string;
   role: "user" | "deliveryBoy" | "admin";
 }
 const userSchema = new mongoose.Schema<IUser>(
@@ -20,8 +21,11 @@ const userSchema = new mongoose.Schema<IUser>(
     },
     password: {
       type: String,
-        required:false
-        },
+      required: false,
+    },
+    image: {
+      type: String,
+    },
     role: {
       type: String,
       required: true,
@@ -31,6 +35,6 @@ const userSchema = new mongoose.Schema<IUser>(
   },
   { timestamps: true },
 );
-const User = mongoose.models?.User || mongoose.model("User", userSchema)
+const User = mongoose.models?.User || mongoose.model("User", userSchema);
 
-export default User
+export default User;
